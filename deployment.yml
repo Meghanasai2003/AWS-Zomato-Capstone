@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zomato-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: zomato-app
+  template:
+    metadata:
+      labels:
+        app: zomato-app
+    spec:
+      containers:
+      - name: zomato
+        image: /zomato:latest
+        ports:
+        - containerPort: 80
